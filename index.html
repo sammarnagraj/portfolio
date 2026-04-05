@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sammar Nagraj | Brand Strategist & Performance Marketer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --surface: #111111;
+    --card: #161616;
+    --border: #222222;
+    --accent: #FF4500;
+    --accent2: #FFB800;
+    --text: #F0EDE8;
+    --muted: #666666;
+    --mid: #999999;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+  }
+  .cursor-follower {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,69,0,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.12s ease;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 20vw, 260px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,69,0,0.06);
+    white-space: nowrap;
+    letter-spacing: 10px;
+    pointer-events: none;
+    user-select: none;
+    animation: slowDrift 20s ease-in-out infinite;
+  }
+
+  @keyframes slowDrift {
+    0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+    50% { transform: translate(-50%, -50%) translateX(20px); }
+  }
+
+  .hero-tag {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+  .hero-name span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--mid);
+    max-width: 560px;
+    margin-top: 28px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 60px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+  }
+
+  .hero-stat-item {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: #FF6A30; transform: translateY(-2px); }
+
+  .btn-secondary {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .scroll-indicator {
+    position: absolute;
+    right: 48px;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1.2s;
+  }
+  .scroll-indicator span {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 120px 48px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 64px;
+  }
+  .section-title span { color: var(--accent); }
+
+  /* STORY SECTION */
+  .story {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story::before {
+    content: 'ORIGIN';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,69,0,0.05);
+    pointer-events: none;
+    letter-spacing: 10px;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .story-text p {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 24px;
+  }
+
+  .story-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .story-quote {
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 40px 0;
+    background: rgba(255,69,0,0.04);
+  }
+
+  .story-quote p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--text) !important;
+    line-height: 1.7;
+    margin: 0 !important;
+  }
+
+  .journey-timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .journey-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .journey-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.6s ease;
+  }
+
+  .journey-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .journey-item::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 16px rgba(255,69,0,0.5);
+  }
+
+  .journey-year {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .journey-role {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .journey-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* METRICS SECTION */
+  .metrics {
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 0;
+  }
+
+  .metric-card {
+    background: var(--card);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .metric-card:hover::before { transform: scaleX(1); }
+  .metric-card:hover { background: #1C1C1C; }
+
+  .metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .metric-plus {
+    color: var(--accent2);
+  }
+
+  .metric-label {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  .metric-source {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* EXPERIENCE SECTION */
+  .experience {
+    background: var(--surface);
+  }
+
+  .exp-item {
+    border: 1px solid var(--border);
+    margin-bottom: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .exp-item:hover { border-color: rgba(255,69,0,0.3); }
+
+  .exp-header {
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    cursor: none;
+    gap: 24px;
+  }
+
+  .exp-company-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .exp-company {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+
+  .exp-badge {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    background: rgba(255,69,0,0.1);
+    border: 1px solid rgba(255,69,0,0.3);
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .exp-role {
+    font-size: 15px;
+    color: var(--mid);
+  }
+
+  .exp-period {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .exp-body {
+    padding: 0 40px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .exp-highlights h4 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .exp-highlight-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  .exp-bullet {
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  .exp-highlight-item p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  .exp-highlight-item p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .exp-metrics-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .exp-metric-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .exp-metric-bar-wrap {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .exp-metric-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    transition: width 1.5s ease;
+  }
+
+  .exp-metric-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .exp-metric-desc {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 140px;
+  }
+
+  /* PROJECTS SECTION */
+  .projects {
+    background: var(--bg);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.4s ease;
+  }
+
+  .project-card:hover {
+    border-color: rgba(255,69,0,0.4);
+    transform: translateY(-4px);
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+  }
+
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(255,69,0,0.07);
+    position: absolute;
+    top: 20px;
+    right: 32px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .project-tag {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .project-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .project-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(255,69,0,0.06);
+    border: 1px solid rgba(255,69,0,0.15);
+  }
+
+  .project-result-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .project-result-text {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* SKILLS SECTION */
+  .skills {
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .skills-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .tool-item {
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tool-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+  }
+
+  .tool-item:hover::before { transform: scaleY(1); }
+  .tool-item:hover { border-color: rgba(255,69,0,0.3); }
+
+  .tool-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,69,0,0.1);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .tool-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .tool-level {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .soft-skills {
+    margin-top: 40px;
+  }
+
+  .soft-skills h4 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-tag {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--mid);
+    transition: all 0.3s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255,69,0,0.05);
+  }
+
+  .languages-section {
+    margin-top: 40px;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lang-name {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .lang-level {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+
+  /* PERSONAL BRAND SECTION */
+  .personal-brand {
+    background: var(--bg);
+  }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .brand-content h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .brand-content p {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .brand-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .brand-pillar {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    opacity: 0.4;
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .pillar-content h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .pillar-content p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .brand-visual {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .brand-visual::before {
+    content: 'YT';
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    color: rgba(255,69,0,0.04);
+    pointer-events: none;
+  }
+
+  .yt-icon {
+    width: 64px;
+    height: 44px;
+    background: #FF0000;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .yt-icon::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent white;
+    margin-left: 4px;
+  }
+
+  .yt-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .yt-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .yt-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .yt-topic {
+    padding: 6px 12px;
+    background: rgba(255,0,0,0.08);
+    border: 1px solid rgba(255,0,0,0.2);
+    font-size: 11px;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 1px;
+    color: #FF6666;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT SECTION */
+  .contact {
+    background: var(--surface);
+    text-align: center;
+    padding: 120px 48px 80px;
+  }
+
+  .contact-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 48px;
+  }
+
+  .contact-big span {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent);
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.3s;
+    padding: 24px 32px;
+    border: 1px solid var(--border);
+    min-width: 180px;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .contact-link-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-link-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .footer-line {
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 80px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* Marquee */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    background: var(--surface);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .marquee-item span {
+    color: var(--accent);
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 0 24px 60px; }
+    .story-grid, .brand-grid, .projects-grid, .skills-container { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .hero-bottom { flex-direction: column; align-items: flex-start; gap: 32px; }
+    .hero-stats { gap: 32px; }
+    .scroll-indicator { display: none; }
+    .exp-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">S<span>.</span>NAGRAJ</a>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">SAMMAR</div>
+  <div class="hero-tag">Brand Strategist · Performance Marketer · MBA Marketing</div>
+  <h1 class="hero-name">SAMMAR<br><span>NAGRAJ</span></h1>
+  <p class="hero-sub">From biology labs to boardrooms, 37 months of turning data into decisions and brands into stories.</p>
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <span class="hero-stat-num">37</span>
+        <span class="hero-stat-label">Months Experience</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-num">300<span class="metric-plus">+</span></span>
+        <span class="hero-stat-label">Institutions Reached</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-num">400<span class="metric-plus">+</span></span>
+        <span class="hero-stat-label">Leads in 30 Days</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-num">42<span class="metric-plus">%</span></span>
+        <span class="hero-stat-label">Traffic Growth</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's Connect</a>
+      <a href="#experience" class="btn-secondary">View Work</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">B2B Marketing <span>✦</span> Lead Generation <span>✦</span> Brand Strategy <span>✦</span> Performance Marketing <span>✦</span> Campaign Analytics <span>✦</span> HubSpot <span>✦</span> Google Analytics <span>✦</span> Crisis Communication <span>✦</span></div>
+    <div class="marquee-item">B2B Marketing <span>✦</span> Lead Generation <span>✦</span> Brand Strategy <span>✦</span> Performance Marketing <span>✦</span> Campaign Analytics <span>✦</span> HubSpot <span>✦</span> Google Analytics <span>✦</span> Crisis Communication <span>✦</span></div>
+  </div>
+</div>
+
+<!-- STORY SECTION -->
+<section class="story" id="story">
+  <div class="section-label">The Origin Story</div>
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="section-title">THE<br>MAKING OF<br>A <span>MARKETER</span></div>
+      <p>It didn't start with a marketing degree. It started with <strong>a biology textbook and a classroom full of students who needed someone to actually explain things clearly.</strong></p>
+      <p>After graduating in Biotechnology, I stepped into education not just as a teacher, but as a communicator, a persuader, a strategist. I watched the batch size grow <strong>47% in one year</strong> because I understood that marketing a coaching institute wasn't about toppers' ranks, connecting with students' actual fears and aspirations.</p>
+      <div class="story-quote">
+        <p>"A Dean in Uttarakhand once asked me why a biotechnology graduate was doing marketing. I realized then: I was never leaving science. I was applying it to human behaviour."</p>
+      </div>
+      <p>That insight became my foundation. Every campaign I've run since has been built on one principle: <strong>understand the person first, then build the message around them.</strong></p>
+      <p>Three roles, three industries, 37 months, one consistent throughline: <strong>turning insights into outcomes.</strong></p>
+    </div>
+    <div>
+      <h4 style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:32px;">Career Journey</h4>
+      <div class="journey-timeline">
+        <div class="journey-item">
+          <div class="journey-year">APR 2022 to MAR 2023</div>
+          <div class="journey-role">Associate Manager & Teacher</div>
+          <div class="journey-desc">Gravity Science Academy, Nashik. Grew batch size 47% through guerrilla marketing and referral programs. Discovered the power of problem-aware messaging.</div>
+        </div>
+        <div class="journey-item">
+          <div class="journey-year">APR 2023 to AUG 2023</div>
+          <div class="journey-role">Client Support Executive</div>
+          <div class="journey-desc">NU Placements: 400+ leads in 30 days via influencer + offline campaigns. Proposed and launched a new university admissions service line.</div>
+        </div>
+        <div class="journey-item">
+          <div class="journey-year">SEP 2023 to APR 2025</div>
+          <div class="journey-role">Marketing Executive</div>
+          <div class="journey-desc">German Simulations: Scaled outreach to 300+ B-Schools, achieved 13% email CTR, grew website traffic 42% YoY through SEO and campaign optimization.</div>
+        </div>
+        <div class="journey-item">
+          <div class="journey-year">2025 to PRESENT</div>
+          <div class="journey-role">MBA in Marketing</div>
+          <div class="journey-desc">PUMBA, SPPU. SEM 1: 83.80%. Placement Coordinator. Winner at Face the Press. Building toward Brand Strategy & Performance Marketing roles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics" id="numbers">
+  <div class="section-label" style="margin-bottom:48px;">Numbers Don't Lie</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <span class="metric-num">13<span class="metric-plus">%</span></span>
+      <div class="metric-label">Email campaign click-through rate, 3-6x the B2B industry average of 2–4%</div>
+      <div class="metric-source">German Simulations · 2024</div>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">42<span class="metric-plus">%</span></span>
+      <div class="metric-label">Website traffic increase driven by SEO content and Google Analytics optimization in 12 months</div>
+      <div class="metric-source">German Simulations · 2024</div>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">400<span class="metric-plus">+</span></span>
+      <div class="metric-label">Leads generated in a single month via influencer + offline integrated campaign with 22% conversion</div>
+      <div class="metric-source">NU Placements · 2023</div>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">47<span class="metric-plus">%</span></span>
+      <div class="metric-label">Batch size growth through referral programs and problem-aware poster marketing campaigns</div>
+      <div class="metric-source">Gravity Science · 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Work Experience</div>
+  <div class="section-title">37 MONTHS<br>OF <span>DOING</span><br>THE WORK</div>
+
+  <!-- German Simulations -->
+  <div class="exp-item reveal">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company-row">
+          <div class="exp-company">German Simulations Pvt. Ltd.</div>
+          <div class="exp-badge">B2B SaaS</div>
+        </div>
+        <div class="exp-role">Marketing Executive | Digital Campaigns & Outreach</div>
+      </div>
+      <div class="exp-period">SEP 2023<br>APR 2025<br><br>20 MOS</div>
+    </div>
+    <div class="exp-body">
+      <div class="exp-highlights">
+        <h4>What I Did</h4>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Built and managed a <strong>B-School lead database of 300+ institutions</strong> across Maharashtra, Uttarakhand, HP and Punjab using LinkedIn prospecting and online research</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Designed and executed <strong>cold email campaigns</strong> achieving 13% CTR using HubSpot-style email marketing tools, drafted templates, sequenced follow-ups, tracked opens</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Used <strong>Google Analytics</strong> to monitor website traffic patterns and informed SEO content strategy, grew organic traffic 42% in 12 months</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Conducted <strong>15+ in-person software demonstrations</strong> and Faculty Development Programs at business schools across India</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;">Campaign Metrics</h4>
+        <div class="exp-metrics-mini">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Email CTR</span>
+              <span class="exp-metric-text">13%</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="65%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Website Traffic Growth</span>
+              <span class="exp-metric-text">42%</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="42%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">B-Schools Targeted</span>
+              <span class="exp-metric-text">300+</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="85%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">FDPs Conducted</span>
+              <span class="exp-metric-text">15+</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="55%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NU Placements -->
+  <div class="exp-item reveal" style="transition-delay:0.15s">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company-row">
+          <div class="exp-company">NU Placements Pvt. Ltd.</div>
+          <div class="exp-badge">Consulting</div>
+        </div>
+        <div class="exp-role">Client Support Executive | Consulting & Marketing</div>
+      </div>
+      <div class="exp-period">APR 2023<br>AUG 2023<br><br>5 MOS</div>
+    </div>
+    <div class="exp-body">
+      <div class="exp-highlights">
+        <h4>What I Did</h4>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Independently executed an <strong>integrated marketing campaign</strong> via influencer collaborations across Maharashtra + physical brochure distribution in high-footfall IT zones</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Generated <strong>400+ leads in a single month</strong>, achieving 22% conversion into confirmed clients through structured phone screening and consultation</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Conducted a <strong>public seminar at K.K. Wagh Engineering College</strong> titled "Why Study in Germany?" generating leads and brand awareness simultaneously</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p><strong>Proposed a new university admissions consulting service</strong> which the company adopted. This became a successful additional revenue line</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;">Campaign Impact</h4>
+        <div class="exp-metrics-mini">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Leads Generated (1 Month)</span>
+              <span class="exp-metric-text">400+</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="80%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Lead-to-Client Conversion</span>
+              <span class="exp-metric-text">22%</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="44%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Clients Placed in Germany</span>
+              <span class="exp-metric-text">13</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="35%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gravity -->
+  <div class="exp-item reveal" style="transition-delay:0.3s">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company-row">
+          <div class="exp-company">Gravity Science Academy</div>
+          <div class="exp-badge">Education</div>
+        </div>
+        <div class="exp-role">Associate Manager & Teacher | Operations, Marketing & Academics</div>
+      </div>
+      <div class="exp-period">APR 2022<br>MAR 2023<br><br>12 MOS</div>
+    </div>
+    <div class="exp-body">
+      <div class="exp-highlights">
+        <h4>What I Did</h4>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Designed <strong>problem-aware marketing posters</strong> placed at student hangout locations, replacing generic "topper" advertising with messaging that addressed real student anxieties</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Launched a <strong>student referral program</strong> with small incentives. This single initiative drove a significant share of the 47% batch size increase in A.Y. 2022-23</p>
+        </div>
+        <div class="exp-highlight-item">
+          <span class="exp-bullet">→</span>
+          <p>Managed <strong>200+ students, 7 faculty, and 5 staff</strong>, coordinating schedules and operations while also teaching Biology (avg. scores rose from 75% to 82.5%)</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;">Growth Impact</h4>
+        <div class="exp-metrics-mini">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Batch Size Growth</span>
+              <span class="exp-metric-text">47%</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="47%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Student Score Improvement</span>
+              <span class="exp-metric-text">75→82%</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="82%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="exp-metric-desc">Students Managed</span>
+              <span class="exp-metric-text">200+</span>
+            </div>
+            <div class="exp-metric-bar-wrap"><div class="exp-metric-bar" style="width:0" data-width="70%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-label">Competitions & Projects</div>
+  <div class="section-title">WHERE<br>THEORY MEETS<br><span>PRESSURE</span></div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-tag">Crisis Communication · PUMBA · 2025</div>
+      <div class="project-title">FACE THE PRESS:<br>RCB STAMPEDE CRISIS</div>
+      <div class="project-desc">
+        Our team "Media Masters" was assigned a live crisis scenario: RCB's first IPL win triggers a deadly stampede near Chinnaswamy Stadium. Fatalities. Public outrage. Media chaos. We stepped in as official spokespersons and faced intense cross-examination from Times of India journalists, MBA faculty, and professional evaluators.<br><br>
+        Evaluated on communication clarity, composure under fire, logical structure, and crisis management effectiveness. We delivered composed, accountable, structured responses. No deflection, no panic.
+      </div>
+      <div class="project-result">
+        <span class="project-result-icon">🥇</span>
+        <span class="project-result-text">1st Place | Face the Press, Communications Cell, PUMBA</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.2s">
+      <div class="project-num">02</div>
+      <div class="project-tag">Entrepreneurship · PUMBA E-Day · 2025</div>
+      <div class="project-title">MERA BAG,<br>MERI MARZI</div>
+      <div class="project-desc">
+        37–40 teams. One campus. Hundreds of customers. We launched "Mera Bag, Meri Marzi", a BYOB (Build Your Own Bag) customized snack concept inspired by consumer choice psychology. Customers picked their own flavor combinations from Masala Masti, Lemon Onion, and Salted options with cheese nachos.<br><br>
+        We differentiated through stall branding, creative posters, hygiene standards, and customer experience, not just the product. Result: 150+ customers served in a single day.
+      </div>
+      <div class="project-result">
+        <span class="project-result-icon">🥉</span>
+        <span class="project-result-text">3rd Place · ₹9,800 Revenue · ~47-50% Net Profit · 150+ Customers</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.1s">
+      <div class="project-num">03</div>
+      <div class="project-tag">Guerrilla Marketing · Real World · 2022</div>
+      <div class="project-title">PROBLEM-AWARE<br>POSTER CAMPAIGN</div>
+      <div class="project-desc">
+        At Gravity Science Academy, instead of copying every coaching institute's "our topper scored 95%" approach, I created posters with student-specific anxiety triggers, questions that that students themselves were asking. Placed strategically at food outlets, hangout spots, and areas with high student footfall in Nashik.<br><br>
+        Combined with a structured referral program, this campaign drove a measurable 47% increase in batch size within one academic year. Zero digital budget. Pure insight-driven marketing.
+      </div>
+      <div class="project-result">
+        <span class="project-result-icon">📈</span>
+        <span class="project-result-text">47% Batch Growth · Zero Digital Budget · Pure Insight Marketing</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.3s">
+      <div class="project-num">04</div>
+      <div class="project-tag">Business Strategy · NU Placements · 2023</div>
+      <div class="project-title">NEW SERVICE<br>LINE PROPOSAL</div>
+      <div class="project-desc">
+        While working at NU Placements as a Client Support Executive, I identified a pattern: many candidates were not suitable for jobs but were ideal candidates for universities in Germany. I formally proposed adding a university admissions consulting service to the company's portfolio.<br><br>
+        The proposal was accepted and implemented. The new service became a successful revenue line, helping multiple students secure German university admissions, turning a client support observation into a business expansion.
+      </div>
+      <div class="project-result">
+        <span class="project-result-icon">💡</span>
+        <span class="project-result-text">Idea Proposed → Implemented → New Revenue Line Launched</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">THE<br><span>TOOLKIT</span></div>
+  <div class="skills-container">
+    <div>
+      <h4 style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;">Technical Tools</h4>
+      <div class="skills-tools">
+        <div class="tool-item reveal">
+          <div class="tool-icon">📊</div>
+          <div>
+            <div class="tool-name">Google Analytics</div>
+            <div class="tool-level">Traffic · Behavior · Funnels</div>
+          </div>
+        </div>
+        <div class="tool-item reveal" style="transition-delay:0.1s">
+          <div class="tool-icon">🔶</div>
+          <div>
+            <div class="tool-name">HubSpot</div>
+            <div class="tool-level">Email · CRM · Automation</div>
+          </div>
+        </div>
+        <div class="tool-item reveal" style="transition-delay:0.2s">
+          <div class="tool-icon">🎯</div>
+          <div>
+            <div class="tool-name">Google Ads</div>
+            <div class="tool-level">Campaigns · Bidding · Reports</div>
+          </div>
+        </div>
+        <div class="tool-item reveal" style="transition-delay:0.3s">
+          <div class="tool-icon">🎨</div>
+          <div>
+            <div class="tool-name">Canva</div>
+            <div class="tool-level">Design · Brand Assets</div>
+          </div>
+        </div>
+        <div class="tool-item reveal" style="transition-delay:0.15s">
+          <div class="tool-icon">💼</div>
+          <div>
+            <div class="tool-name">LinkedIn Ads</div>
+            <div class="tool-level">B2B Targeting · Outreach</div>
+          </div>
+        </div>
+        <div class="tool-item reveal" style="transition-delay:0.25s">
+          <div class="tool-icon">🎬</div>
+          <div>
+            <div class="tool-name">DaVinci Resolve</div>
+            <div class="tool-level">Video Editing · Post-production</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="soft-skills">
+        <h4>Core Marketing Skills</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Digital Marketing</span>
+          <span class="skill-tag">Communication & Storytelling</span>
+          <span class="skill-tag">Campaign Planning</span>
+          <span class="skill-tag">Metrics Analysis</span>
+          <span class="skill-tag">SEO Content</span>
+          <span class="skill-tag">Brand Positioning</span>
+          <span class="skill-tag">Campaign Analytics</span>
+          <span class="skill-tag">Referral Marketing</span>
+          <span class="skill-tag">B2B Outreach</span>
+          <span class="skill-tag">Market Research</span>
+          <span class="skill-tag">Influencer Campaigns</span>
+          <span class="skill-tag">Crisis Communication</span>
+          <span class="skill-tag">Competitor Analysis</span>
+          <span class="skill-tag">Performance Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;">Education</h4>
+      <div style="border:1px solid var(--border);padding:32px;margin-bottom:24px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--text);margin-bottom:8px;">MBA | Marketing & BA</div>
+        <div style="font-size:14px;color:var(--mid);margin-bottom:12px;">Dept. of Management Sciences, SPPU (PUMBA), Pune</div>
+        <div style="font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:2px;color:var(--accent);">SEM 1: 83.80% · Batch 2025–27</div>
+      </div>
+      <div style="border:1px solid var(--border);padding:32px;margin-bottom:24px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--text);margin-bottom:8px;">BSc | Biotechnology</div>
+        <div style="font-size:14px;color:var(--mid);margin-bottom:12px;">K.K. Wagh Arts, Commerce, Science & CS College, Nashik</div>
+        <div style="font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:2px;color:var(--accent);">83.00% · 2022 · Academic Excellence Award – 2nd Rank</div>
+      </div>
+
+      <div class="languages-section">
+        <h4 style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;">Languages</h4>
+        <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Proficient</span></div>
+        <div class="lang-item"><span class="lang-name">Hindi</span><span class="lang-level">Native</span></div>
+        <div class="lang-item"><span class="lang-name">Marathi</span><span class="lang-level">Native</span></div>
+        <div class="lang-item"><span class="lang-name">German</span><span class="lang-level">A1 Level</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL BRAND -->
+<section class="personal-brand">
+  <div class="section-label">Personal Brand</div>
+  <div class="section-title">BEYOND THE<br><span>9-TO-5</span></div>
+  <div class="brand-grid">
+    <div class="brand-content">
+      <h3>BUILDING A VOICE<br>FOR STUDENTS</h3>
+      <p>I started a YouTube channel under my own name with a singular purpose: honest, practical guidance for students navigating education, career choices, and personal development, the kind of guidance nobody gives you in a classroom.</p>
+      <p>Having been both a teacher and a student of life across multiple industries, I understood the gap between what institutions teach and what students actually need to know to make good decisions.</p>
+      <div class="brand-pillars">
+        <div class="brand-pillar">
+          <div class="pillar-num">01</div>
+          <div class="pillar-content">
+            <h5>How to Study Effectively</h5>
+            <p>Learning strategies beyond textbooks: metacognition, retention, application</p>
+          </div>
+        </div>
+        <div class="brand-pillar">
+          <div class="pillar-num">02</div>
+          <div class="pillar-content">
+            <h5>Career Awareness & Decision-Making</h5>
+            <p>Helping students choose based on strengths and interests, not just salary</p>
+          </div>
+        </div>
+        <div class="brand-pillar">
+          <div class="pillar-num">03</div>
+          <div class="pillar-content">
+            <h5>Personal Development</h5>
+            <p>Stress management, emotional maturity, and self-prioritization for young people</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="brand-visual reveal">
+      <div>
+        <div class="yt-icon"></div>
+        <div class="yt-title">SAMMAR NAGRAJ<br>ON YOUTUBE</div>
+        <div class="yt-desc">A platform for honest, unfiltered guidance to students who are confused, overwhelmed, or simply need someone to tell them the truth about education and careers. Built from real experience, not a script.</div>
+      </div>
+      <div class="yt-topics">
+        <span class="yt-topic">Reality Check</span>
+        <span class="yt-topic">Career Exploration</span>
+        <span class="yt-topic">Personal Growth</span>
+        <span class="yt-topic">YT Analytics</span>
+        <span class="yt-topic">System Critic</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-big">LET'S<br><span>BUILD</span><br>TOGETHER</div>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:nagrajsammar@gmail.com">
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value">nagrajsammar@gmail.com</span>
+    </a>
+    <a class="contact-link" href="tel:+918805509547">
+      <span class="contact-link-label">Phone</span>
+      <span class="contact-link-value">+91 880-550-9547</span>
+    </a>
+    <a class="contact-link" href="https://www.linkedin.com/in/sammar-nagraj-46316b22b" target="_blank">
+      <span class="contact-link-label">LinkedIn</span>
+      <span class="contact-link-value">Sammar-Nagraj</span>
+    </a>
+    <a class="contact-link" href="#">
+      <span class="contact-link-label">Location</span>
+      <span class="contact-link-value">Pune, Maharashtra</span>
+    </a>
+  </div>
+  <div class="footer-line">
+    © 2026 Sammar Nagraj · MBA (Marketing) · PUMBA, SPPU · Open to Relocate
+  </div>
+</section>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX - 4 + 'px';
+    cursor.style.top = mouseY - 4 + 'px';
+  });
+
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    follower.style.left = followerX - 16 + 'px';
+    follower.style.top = followerY - 16 + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  // Scroll reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate bars if present
+        const bars = entry.target.querySelectorAll('.exp-metric-bar');
+        bars.forEach(bar => {
+          const targetWidth = bar.getAttribute('data-width');
+          if (targetWidth) {
+            setTimeout(() => { bar.style.width = targetWidth; }, 200);
+          }
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .journey-item').forEach(el => observer.observe(el));
+
+  // Also observe exp-items for bars
+  document.querySelectorAll('.exp-item').forEach(item => {
+    const itemObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.exp-metric-bar');
+          bars.forEach(bar => {
+            const targetWidth = bar.getAttribute('data-width');
+            if (targetWidth) {
+              setTimeout(() => { bar.style.width = targetWidth; }, 400);
+            }
+          });
+        }
+      });
+    }, { threshold: 0.2 });
+    itemObserver.observe(item);
+  });
+</script>
+</body>
+</html>
